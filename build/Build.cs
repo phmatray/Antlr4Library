@@ -34,10 +34,12 @@ using static Nuke.Common.Tools.DotNet.DotNetTasks;
     GitHubActionsImage.UbuntuLatest,
     AutoGenerate = false,
     FetchDepth = 0,
-    OnPushTags = [@"\d+\.\d+\.\d+"],
+    OnPushTags = ["[0-9]+.[0-9]+.[0-9]+"], // glob GitHub, pas regex
     PublishArtifacts = true,
     InvokedTargets = [nameof(Push), nameof(PushGithubNuget)],
-    ImportSecrets = [nameof(NugetKey), nameof(GithubToken)])]
+    // NugetKey vient de l'etape NuGet/login (Trusted Publishing, OIDC) ajoutee a la main
+    // dans release.yml, plus d'un secret : ne pas regenerer ce workflow.
+    ImportSecrets = [nameof(GithubToken)])]
 class Build : NukeBuild
 {
     /// Support plugins are available for:
