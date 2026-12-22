@@ -50,9 +50,13 @@ internal partial class RepoBuild(string[] args) : IsotopeBuild(args)
             {
                 var name = "Smoke" + framework.Replace(".", "", StringComparison.Ordinal);
                 var project = Path.Combine(work, name);
-                var created = await Sh.Run("dotnet", ["new", "antlr4", "-n", name, "-o", project, "--framework", framework, "--no-restore", "--debug:custom-hive", hive], ct);
+                var created = await Sh.Run("dotnet", ["new", "antlr4", "-n", name, "-o", project, "--framework", framework, "--debug:custom-hive", hive], ct);
                 if (created is not Ok)
                     return created;
+
+                // The restore is a post-action: `dotnet new` succeeds even when it finds nothing to restore.
+                if (!File.Exists(Path.Combine(project, "obj", "project.assets.json")))
+                    return new CheckFailed("dotnet new did not restore the generated project");
 
                 var csproj = await File.ReadAllTextAsync(Path.Combine(project, name + ".csproj"), ct);
                 if (!csproj.Contains($"<TargetFramework>{framework}</TargetFramework>", StringComparison.Ordinal))

@@ -4,8 +4,7 @@
   "classifications": [
     "Common",
     "Library",
-    "Antlr4",
-    "v1.1.0"
+    "Antlr4"
   ],
   "name": "Antlr4 Library",
   "defaultName": "Antlr4Library",
@@ -45,6 +44,9 @@
       "defaultValue": false
     }
   },
+  "primaryOutputs": [
+    { "path": "Antlr4Library.csproj" }
+  ],
   "postActions": [
     {
       "id": "restore",
