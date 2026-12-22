@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0](https://github.com/phmatray/Antlr4Library/compare/1.2.1...1.3.0) (2026-12-22)
+
+
+### Features
+
+* target .NET 11 and align with the portfolio decisions ([#72](https://github.com/phmatray/Antlr4Library/issues/72)) ([64ac28d](https://github.com/phmatray/Antlr4Library/commit/64ac28d4a1d5697f052f81cbbdd3165c8e3ee26e))
+
 ## [1.2.0] - 2025-12-03
 
 ### Changed
