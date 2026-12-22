@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.1](https://github.com/phmatray/Antlr4Library/compare/1.3.0...1.3.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* restore the generated project on dotnet new ([#74](https://github.com/phmatray/Antlr4Library/issues/74)) ([4aa4368](https://github.com/phmatray/Antlr4Library/commit/4aa43681096821d78028bd7d3cc8bea1c8399778))
+
 ## [1.3.0](https://github.com/phmatray/Antlr4Library/compare/1.2.1...1.3.0) (2026-12-22)
 
 
