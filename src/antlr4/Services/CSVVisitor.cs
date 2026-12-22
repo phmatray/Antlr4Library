@@ -27,12 +27,12 @@ public class CSVVisitor : CSVBaseVisitor<object>
     public override List<string> VisitRow(CSVParser.RowContext context)
     {
         var fields = new List<string>(context.field().Length);
-        
+
         foreach (var fieldContext in context.field())
         {
             fields.Add(VisitField(fieldContext));
         }
-        
+
         return fields;
     }
 

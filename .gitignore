@@ -366,3 +366,6 @@ FodyWeavers.xsd
 
 # MudTemplatesTesting
 tests/
+
+# Local CI secrets (act), never committed
+.secrets

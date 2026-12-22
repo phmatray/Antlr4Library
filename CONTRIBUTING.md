@@ -15,16 +15,14 @@ Thank you for your interest in contributing to Antlr4Library! This guide will he
    cd Antlr4Library
    ```
 
-2. **Restore dependencies and build** using the Nuke build system:
+2. **Build and test** with the .NET 11 SDK:
    ```bash
-   ./build.sh Compile        # Linux / macOS
-   ./build.cmd Compile       # Windows (cmd)
-   ./build.ps1 Compile       # Windows (PowerShell)
+   dotnet run build.cs -- test
    ```
 
    Or use the standard .NET CLI:
    ```bash
-   dotnet build src/Atypical.Antlr4Library.Templates.sln
+   dotnet build Antlr4Library.slnx
    ```
 
 3. **Create a branch** for your changes:
@@ -32,21 +30,21 @@ Thank you for your interest in contributing to Antlr4Library! This guide will he
    git checkout -b feature/your-feature-name
    ```
 
-## Build Targets (Nuke)
+## Build Targets
 
-This project uses [Nuke](https://nuke.build/) as its build automation tool. Key targets:
+The build is [`build.cs`](build.cs), written with [Isotope](https://github.com/Atypical-Consulting/Isotope). Each target runs the ones above it first:
 
 | Target | Description |
 |--------|-------------|
-| `Clean` | Deletes bin/obj and artifacts directories |
-| `Restore` | Restores NuGet packages |
-| `VerifyFormat` | Checks code formatting (whitespace and style) |
-| `Compile` | Builds the solution (depends on Restore and VerifyFormat) |
-| `Pack` | Creates NuGet packages in `artifacts/packages` |
+| `restore` | Restores NuGet packages |
+| `verify-format` | Checks code formatting (whitespace and style) |
+| `compile` | Builds the solution |
+| `pack` | Creates the NuGet package in `artifacts/packages` |
+| `test` | Installs the package as a template, then creates and builds a project for each framework |
 
 Run a target with:
 ```bash
-./build.sh <Target>
+dotnet run build.cs -- <target>
 ```
 
 ## Code Style
@@ -54,33 +52,33 @@ Run a target with:
 This project enforces formatting via `dotnet format`. Before committing, verify your changes pass the format check:
 
 ```bash
-dotnet format whitespace src/Atypical.Antlr4Library.Templates.sln --verify-no-changes
-dotnet format style src/Atypical.Antlr4Library.Templates.sln --verify-no-changes
+dotnet format whitespace Antlr4Library.slnx --verify-no-changes
+dotnet format style Antlr4Library.slnx --verify-no-changes
 ```
 
-Or simply run the `VerifyFormat` build target, which does the same thing:
+Or simply run the `verify-format` build target, which does the same thing:
 ```bash
-./build.sh VerifyFormat
+dotnet run build.cs -- verify-format
 ```
 
 To auto-fix formatting issues:
 ```bash
-dotnet format src/Atypical.Antlr4Library.Templates.sln
+dotnet format Antlr4Library.slnx
 ```
 
 ## Making Changes
 
-1. Make your changes in a feature branch off `main`.
+1. Make your changes in a feature branch off `dev`.
 2. Write or update tests as needed.
-3. Ensure the project compiles and formatting checks pass:
+3. Ensure the project compiles and its checks pass:
    ```bash
-   ./build.sh Compile
+   dotnet run build.cs -- test
    ```
 4. Commit your changes with a clear, descriptive message.
 
 ## Pull Request Process
 
-1. Push your branch to your fork and open a pull request against `main`.
+1. Push your branch to your fork and open a pull request against `dev`.
 2. Provide a clear description of your changes and the motivation behind them.
 3. Ensure CI passes on your PR.
 4. Address any review feedback from the maintainers.
