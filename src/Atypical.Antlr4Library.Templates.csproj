@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageId>Atypical.Antlr4Library.Templates</PackageId>
-    <PackageVersion>1.2.1</PackageVersion>
+    <PackageVersion>1.3.0</PackageVersion>
     <Title>Atypical Antlr4 Library Templates</Title>
     <Authors>Philippe Matray</Authors>
     <Description>A .NET template for creating Antlr4 projects in C#, including a sample CSV parser.</Description>
@@ -29,18 +29,18 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.TemplateEngine.Tasks" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.TemplateEngine.Tasks" PrivateAssets="all"/>
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\README.md" Pack="true" PackagePath="" />
+    <None Include="..\README.md" Pack="true" PackagePath=""/>
     <None Include="..\LICENSE" Pack="true" Visible="false" PackagePath=""/>
     <None Include="..\logo.png" Pack="true" Visible="false" PackagePath=""/>
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="antlr4\**\*" Exclude="antlr4\**\bin\**;antlr4\**\obj\**" />
-    <Compile Remove="**\*" />
+    <Content Include="antlr4\**\*" Exclude="antlr4\**\bin\**;antlr4\**\obj\**"/>
+    <Compile Remove="**\*"/>
   </ItemGroup>
 
 </Project>
