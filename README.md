@@ -38,7 +38,7 @@ This template includes:
 - **Sample Grammar**: Includes a sample CSV grammar to get you started.
 - **Visitor Pattern**: Implements the visitor pattern for traversing the parse tree.
 - **Easy Customization**: Modify the grammar and visitor classes to suit your needs.
-- **.NET 8 Support**: Built targeting .NET 8.0 for the latest features and performance improvements.
+- **.NET 11 and .NET 10**: Targets .NET 11 by default; pass `--framework net10.0` for .NET 10.
 
 ## Installation
 
@@ -99,9 +99,8 @@ Use `CSVService.cs` as a reference to create your own service classes for parsin
 
 ## Tech Stack
 
-- **.NET 10**
-- Nuke.Common
-- System.Runtime.Serialization.Formatters
+- **.NET 11**
+- [Isotope](https://github.com/Atypical-Consulting/Isotope)
 - Microsoft.TemplateEngine.Tasks
 - Antlr4BuildTasks
 - Antlr4.Runtime.Standard
@@ -111,7 +110,7 @@ Use `CSVService.cs` as a reference to create your own service classes for parsin
 ## Roadmap
 
 - [ ] Add more sample grammars beyond CSV (e.g. JSON, a small expression language)
-- [ ] Broaden target framework support alongside .NET 10
+- [x] Broaden target framework support alongside .NET 10
 - [ ] Add unit tests to the generated template project
 - [ ] Expand the customization guide with a worked example of a new grammar end-to-end
 - [ ] Publish versioned release notes alongside NuGet releases

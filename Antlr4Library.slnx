@@ -1,0 +1,4 @@
+<Solution>
+	<Project Path="src/Atypical.Antlr4Library.Templates.csproj" />
+	<Project Path="src/antlr4/Antlr4Library.csproj" />
+</Solution>

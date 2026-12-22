@@ -25,7 +25,7 @@ public class CSVService
         var csv = visitor.VisitFile(context);
         return csv;
     }
-    
+
     public CSV ParseWithDemoData()
     {
         // This example come from Terence Parr's book "The Definitive ANTLR 4 Reference"
@@ -38,7 +38,7 @@ public class CSVService
             """";
 
         var csv = Parse(csvInput);
-        
+
         // After parsing, you can print the CSV data to the console for demonstration purposes
         // var service = new CSVService();
         // var csv = service.Parse(csvInput);
@@ -50,7 +50,7 @@ public class CSVService
         // {
         //     Console.WriteLine(string.Join(", ", row));
         // }
-        
+
         return csv;
     }
 }
