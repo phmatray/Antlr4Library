@@ -6,7 +6,7 @@
 
   <!-- src/antlr4 keeps its own versions: it ships as the template, without this file. -->
   <ItemGroup>
-    <PackageVersion Include="Isotope.DotNet" Version="0.5.0" />
+    <PackageVersion Include="Isotope.DotNet" Version="0.6.0" />
     <PackageVersion Include="Microsoft.TemplateEngine.Tasks" Version="7.0.120" />
   </ItemGroup>
 
